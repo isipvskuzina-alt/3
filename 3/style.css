@@ -1,0 +1,268 @@
+/* ===== Общие стили ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+}
+
+.app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* ===== Форма ===== */
+.form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 14px;
+}
+
+.field input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.field input[type="text"]:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.field input[type="color"] {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Кнопка с псевдоэлементом */
+#saveBtn {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+}
+
+#saveBtn:hover {
+    background: #45a049;
+}
+
+/* ===== Псевдоэлементы для кнопки ===== */
+#saveBtn::before {
+    content: "✨";
+    margin-right: 8px;
+}
+
+#saveBtn::after {
+    content: " →";
+    margin-left: 8px;
+    transition: margin 0.3s;
+}
+
+#saveBtn:hover::after {
+    margin-left: 15px;
+}
+
+/* ===== Превью визитки ===== */
+.preview {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card-preview {
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background 0.3s;
+    position: relative;
+}
+
+/* ===== Псевдоэлементы для визитки ===== */
+.card-preview::before {
+    content: "📇";
+    font-size: 30px;
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    opacity: 0.3;
+}
+
+.card-preview::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+}
+
+.card-preview .card-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.card-preview .card-job {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 8px;
+}
+
+.card-preview .card-phone {
+    font-size: 18px;
+    color: rgba(255,255,255,0.95);
+}
+
+/* ===== Список визиток ===== */
+.cards-list {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#cardsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* Карточка визитки */
+.card-item {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.card-item:hover {
+    transform: translateY(-5px);
+}
+
+/* ===== Псевдоэлементы для карточек ===== */
+.card-item::before {
+    content: "💳";
+    font-size: 24px;
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    opacity: 0.4;
+}
+
+.card-item::after {
+    content: "✖";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.card-item:hover::after {
+    color: white;
+    transform: scale(1.2);
+}
+
+.card-item .card-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.card-item .card-job {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+.card-item .card-phone {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.card-item .card-delete {
+    margin-top: 10px;
+    padding: 5px 15px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+}
+
+.card-item .card-delete:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 30px 0;
+    font-size: 16px;
+    grid-column: 1 / -1;
+}

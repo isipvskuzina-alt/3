@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор визиток</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1> Конструктор визиток</h1>
+        
+        <!-- Форма -->
+        <div class="form">
+            <h2>Создать визитку</h2>
+            
+            <div class="field">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" placeholder="Иван Петров">
+            </div>
+            
+            <div class="field">
+                <label for="job">Должность:</label>
+                <input type="text" id="job" placeholder="Разработчик">
+            </div>
+            
+            <div class="field">
+                <label for="phone">Телефон:</label>
+                <input type="text" id="phone" placeholder="+7 999 123-45-67">
+            </div>
+            
+            <div class="field">
+                <label for="color">Цвет визитки:</label>
+                <input type="color" id="color" value="#4CAF50">
+            </div>
+            
+            <button id="saveBtn"> Сохранить визитку</button>
+        </div>
+
+        <!-- Превью -->
+        <div class="preview">
+            <h2> Превью</h2>
+            <div class="card-preview" id="cardPreview">
+                <div class="card-name" id="previewName">Иван Петров</div>
+                <div class="card-job" id="previewJob">Разработчик</div>
+                <div class="card-phone" id="previewPhone">+7 999 123-45-67</div>
+            </div>
+        </div>
+
+        <!-- Список визиток -->
+        <div class="cards-list">
+            <h2> Сохранённые визитки</h2>
+            <div id="cardsContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
